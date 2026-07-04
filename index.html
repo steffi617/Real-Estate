@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RealEstateOS - Enterprise AI Business Operating System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. Persona/Portal Swapper Header Bar -->
+  <div id="portal-bar">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Access Portals:</span>
+      <div class="portal-selector">
+        <span class="portal-badge portal-badge-sales active" data-portal="sales">Sales Executive Portal</span>
+        <span class="portal-badge portal-badge-admin" data-portal="admin">Super Admin Portal</span>
+        <span class="portal-badge portal-badge-vendor" data-portal="vendor">Vendor Partner Portal</span>
+        <span class="portal-badge portal-badge-customer" data-portal="customer">Customer Home Portal</span>
+      </div>
+    </div>
+    <div style="font-size:0.75rem; color:var(--text-muted); font-weight:500;">
+      RealEstateOS Version 1.4 (Enterprise)
+    </div>
+  </div>
+
+  <!-- 2. Application Container -->
+  <div id="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <span class="floating-icon" style="font-size: 1.4rem;">🔑</span>
+        <span class="sidebar-logo">RealEstateOS</span>
+      </div>
+      
+      <div class="sidebar-menu">
+        <span class="menu-category">Core Operations</span>
+        <div class="menu-item active" data-module="dashboard" onclick="navigateTo('dashboard')">
+          <span>📊</span> Dashboard
+        </div>
+        <div class="menu-item" data-module="crm" onclick="navigateTo('crm')">
+          <span>👥</span> CRM pipeline
+        </div>
+        <div class="menu-item" data-module="properties" onclick="navigateTo('properties')">
+          <span>🏘️</span> Properties Inventory
+        </div>
+        <div class="menu-item" data-module="vendors" onclick="navigateTo('vendors')">
+          <span>🤝</span> Vendor Network
+        </div>
+        <div class="menu-item" data-module="appointments" onclick="navigateTo('appointments')">
+          <span>📅</span> Site Visits & Appts
+        </div>
+        
+        <span class="menu-category">Enterprise ERP</span>
+        <div class="menu-item" data-module="hr" onclick="navigateTo('hr')">
+          <span>👔</span> HR Management
+        </div>
+        <div class="menu-item" data-module="projects" onclick="navigateTo('projects')">
+          <span>🏗️</span> Project Infrastructure
+        </div>
+        <div class="menu-item" data-module="finance" onclick="navigateTo('finance')">
+          <span>💳</span> Finance Hub
+        </div>
+        <div class="menu-item" data-module="documents" onclick="navigateTo('documents')">
+          <span>📁</span> Document Vault
+        </div>
+
+        <span class="menu-category">AI & Channels</span>
+        <div class="menu-item" data-module="ai" onclick="navigateTo('ai')">
+          <span>🤖</span> AI Playground
+        </div>
+        <div class="menu-item" data-module="whatsapp" onclick="navigateTo('whatsapp')">
+          <span>💬</span> WhatsApp Cloud API
+        </div>
+        <div class="menu-item" data-module="email" onclick="navigateTo('email')">
+          <span>✉️</span> Email Campaigns
+        </div>
+        <div class="menu-item" data-module="marketing" onclick="navigateTo('marketing')">
+          <span>📈</span> Marketing AI
+        </div>
+        <div class="menu-item" data-module="analytics" onclick="navigateTo('analytics')">
+          <span>🔍</span> Analytics Reports
+        </div>
+        
+        <span class="menu-category">System Settings</span>
+        <div class="menu-item" data-module="settings" onclick="navigateTo('settings')">
+          <span>⚙️</span> Settings & Audit Logs
+        </div>
+      </div>
+    </aside>
+
+    <!-- Workspace Area -->
+    <main id="workspace">
+      <!-- Topbar Header -->
+      <header id="topbar">
+        <!-- Global Search / Voice Control -->
+        <div class="search-wrapper">
+          <input type="text" class="glass-input" id="global-search-input" placeholder="Search catalog properties or voice command..."/>
+          <button class="voice-search-btn" id="global-voice-search-btn" title="Speak Command (e.g. plots Tambaram under 50 Lakhs)">🎙️</button>
+        </div>
+        
+        <!-- Action Items -->
+        <div class="topbar-actions">
+          <select class="branch-selector" id="topbar-branch-selector">
+            <option>Chennai HQ</option>
+            <option>Bangalore North</option>
+            <option>Mumbai West</option>
+          </select>
+          
+          <button class="icon-btn" id="notifications-btn" title="System Alerts">
+            🔔
+            <span class="icon-badge"></span>
+          </button>
+          
+          <button class="icon-btn" id="theme-toggle-btn" title="Toggle Theme">☀️</button>
+          
+          <div class="user-profile">
+            <div class="user-avatar" id="topbar-user-avatar">RK</div>
+            <div class="user-info">
+              <span class="user-name" id="topbar-user-name">Rajesh Kumar</span>
+              <span class="user-role" id="topbar-user-role">Senior Sales Consultant</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- View Injection Point -->
+      <div id="workspace-view" style="flex:1; overflow:hidden;">
+        <!-- Dynamic module templates are loaded here by router -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- 3. Global Modal Overlay -->
+  <div class="modal-overlay" id="global-modal-overlay">
+    <div class="glass-panel modal-wrapper" id="global-modal-wrapper">
+      <!-- Injected modal components -->
+    </div>
+  </div>
+
+  <!-- Script links -->
+  <script src="js/state.js?v=1.1"></script>
+  <script src="js/app.js?v=1.1"></script>
+</body>
+</html>

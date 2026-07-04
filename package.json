@@ -1,0 +1,11 @@
+{
+  "name": "real-estate-business-operating-system",
+  "version": "1.0.0",
+  "description": "Enterprise-grade AI Powered Real Estate Business Operating System (RE-OS)",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx.cmd -y http-server -p 8080 -c-1"
+  },
+  "author": "Antigravity Dev Team",
+  "license": "ISC"
+}
